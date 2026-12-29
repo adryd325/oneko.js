@@ -152,8 +152,14 @@
     const curScript = document.currentScript
     if (curScript && curScript.dataset.cat) {
       nekoFile = curScript.dataset.cat
+    } else if (curScript && curScript.src) {
+      try {
+        nekoFile = new URL("oneko.gif", curScript.src).href;
+      } catch {
+        // Keep the page-relative fallback for data: and blob: scripts.
+      }
     }
-    nekoEl.style.backgroundImage = `url(${nekoFile})`;
+    nekoEl.style.backgroundImage = `url("${nekoFile}")`;
 
     document.body.appendChild(nekoEl);
 
